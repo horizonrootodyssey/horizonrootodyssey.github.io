@@ -1,1 +1,117 @@
-PLACEHOLDER
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oasis — a coding agent that runs on your machine</title>
+  <meta name="description" content="Oasis is a local-first terminal workspace for AI coding agents. Use your own API key and the model provider you choose.">
+  <meta name="theme-color" content="#0c100f">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="wordmark">Horizon Root Odyssey</p>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">A coding agent that runs on your machine.</h1>
+      <p class="hero-lede">Oasis is a terminal workspace for AI coding agents. Local-first, it uses your own API key, and it talks to the model provider you choose.</p>
+    </section>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title" class="visually-hidden">Example session</h2>
+
+      <figure class="terminal-figure">
+        <figcaption class="visually-hidden">Example Oasis session. The text is static.</figcaption>
+        <div class="terminal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">oasis — ~/projects/todo</span>
+          </div>
+          <pre class="terminal-body"><code><span class="t-prompt">$</span> npm i -g oasis-cli
+<span class="t-dim">added 1 package in 1s</span>
+
+<span class="t-prompt">$</span> oasis
+<span class="t-dim">Oasis 0.1.0 · openrouter · nemotron-3-ultra:free</span>
+<span class="t-dim">workspace ~/projects/todo</span>
+
+<span class="t-accent">&gt; fix the failing total test</span>
+<span class="t-dim">read_file src/total.js
+read_file src/total.test.js
+edit_file src/total.js</span>
+<span class="t-dim">-  return items.length;
++  return items.reduce((n, i) =&gt; n + i.price, 0);</span>
+<span class="t-dim">Apply this change? [y/N]</span> y
+<span class="t-dim">wrote src/total.js (+1 -1)</span>
+
+<span class="t-accent">&gt; /undo</span>
+<span class="t-dim">restored src/total.js from checkpoint 1</span></code></pre>
+        </div>
+        <!-- GIF SLOT. To show a real recording, put demo.gif in this folder
+            (next to index.html) and replace the empty div below with:
+             <img src="demo.gif" alt="Oasis running in a terminal on a phone" width="1200" height="800">
+            The div is hidden while it is empty, so the page is fine without it. -->
+        <div class="demo-gif"></div>
+      </figure>
+    </section>
+
+    <section class="points" aria-label="What Oasis does">
+      <ul>
+        <li>
+          <h2>Local-first</h2>
+          <p>Oasis runs where your files are. Your project stays on your machine.</p>
+        </li>
+        <li>
+          <h2>Your key, your provider</h2>
+          <p>OpenRouter, OpenAI, Anthropic, Groq, DeepSeek, Together, Mistral, Google, or a local model.</p>
+        </li>
+        <li>
+          <h2>Undo what it touches</h2>
+          <p>A checkpoint is saved before each change. Type <code>/undo</code> to go back.</p>
+        </li>
+      </ul>
+    </section>
+
+    <p class="status">In development. Built in the open.</p>
+
+    <section class="waitlist" aria-labelledby="waitlist-title">
+      <h2 id="waitlist-title">Get an email when it is ready</h2>
+      <p class="waitlist-note">One email when there is something to try. Nothing else.</p>
+
+      <!-- FormSubmit relays each address to the HRO inbox. No account needed:
+           the first submission emails an activation link to that address, and
+           after it is clicked every signup arrives as an email. -->
+      <form class="waitlist-form" action="https://formsubmit.co/alviansyaha43@gmail.com" method="post" accept-charset="UTF-8">
+        <input type="hidden" name="_subject" value="Oasis waitlist signup">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_url" value="https://horizonrootodyssey.github.io/">
+        <label for="waitlist-email">Email address</label>
+        <div class="field-row">
+          <input id="waitlist-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          <button type="submit">Notify me</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <noscript>
+        <p class="noscript-note">JavaScript is off. The form still works: it opens a confirmation page from the form service.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-owner">Horizon Root Odyssey</p>
+    <p class="footer-meta"><span class="footer-repo">github.com/horizonrootodyssey</span></p>
+    <p class="footer-meta">No tracking. No cookies.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
