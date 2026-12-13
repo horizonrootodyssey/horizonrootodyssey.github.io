@@ -14,9 +14,21 @@ cookies, no analytics. It works from disk.
 | `writing.html` | `/writing.html` | Cards for each dev.to post, with title, date and summary |
 | `contact.html` | `/contact.html` | Email and the four official accounts |
 | `waitlist.html` | `/waitlist.html` | The waitlist form on its own page |
+| `404.html` | `/404.html` | Shown by GitHub Pages for an address that does not exist: one sentence and a button home |
 
 Old links keep working: the front page is still `/`, and `styles.css` and
 `main.js` keep their names. `sitemap.xml`, `robots.txt` and `assets/` are new.
+
+## Navigation
+
+Under 40rem the header shows the wordmark and one menu button. The button is a
+`<details>` element, so it opens with no script and works with a keyboard. The
+full row of links appears at 40rem and wider. The menu button and every link are
+at least 44 px tall.
+
+Every page links to the others in the body, not only in the header: Oasis points
+to the research page and the writing page, writing and research point back to
+Oasis.
 
 ## Preview locally
 
@@ -62,6 +74,12 @@ Posts are written by hand as cards in `writing.html`. When a new post is
 published, copy the newest card, change the date, the title, the address and the
 summary, and move it above the older one. `sitemap.xml` does not list posts, so
 nothing else changes.
+
+One card is held inside an HTML comment, for the post "How to pick a local model
+for agent work in 20 minutes". That address returned 404 on 2026-12-13, and the
+dev.to profile listed two published posts. Do not publish the card until the
+post is live. Then delete the comment lines, fill in the date, the read time and
+two summary sentences, and the card matches the others.
 
 ## Assets
 

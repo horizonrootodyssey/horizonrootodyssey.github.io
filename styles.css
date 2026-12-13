@@ -66,6 +66,7 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--accent);
@@ -165,6 +166,126 @@ textarea:focus-visible {
 
 .site-nav .nav-cta {
   color: var(--primary);
+}
+
+/* Compact menu. It is the only navigation under 40rem, where the full row
+   of links does not fit. The summary is a button; it opens with no script. */
+
+.nav-menu {
+  display: none;
+  position: relative;
+}
+
+.nav-icon {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: var(--text);
+}
+
+.nav-icon::before,
+.nav-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  background: var(--text);
+}
+
+.nav-icon::before {
+  top: -5px;
+}
+
+.nav-icon::after {
+  top: 5px;
+}
+
+@media (max-width: 39.999rem) {
+  .site-header {
+    padding: 0.85rem 0 0.75rem;
+  }
+
+  .brand {
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .nav-menu {
+    display: block;
+  }
+
+  .nav-menu summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-menu summary:hover {
+    border-color: var(--primary);
+  }
+
+  .nav-menu[open] summary {
+    border-color: var(--primary);
+  }
+
+  .nav-menu nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 20;
+    min-width: 13rem;
+    padding: 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: #101010;
+  }
+
+  .nav-menu ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-menu li a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.7rem;
+    border-radius: 0.375rem;
+    color: var(--text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .nav-menu li a:hover,
+  .nav-menu li a:focus-visible {
+    background: var(--panel);
+    color: var(--primary);
+  }
+
+  .nav-menu li a[aria-current="page"] {
+    color: var(--primary);
+  }
 }
 
 /* Type */
