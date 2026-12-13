@@ -1,2 +1,104 @@
-# horizonrootodyssey
-Public site for Horizon Root Odyssey (HRO).
+# Horizon Root Odyssey — company site
+
+The public site at <https://horizonrootodyssey.github.io/>. Plain HTML, one CSS
+file, one small JS file. No framework, no build step, no external requests, no
+cookies, no analytics. It works from disk.
+
+## Pages
+
+| File | URL | What it holds |
+|---|---|---|
+| `index.html` | `/` | Home: hero, the tagline, three things we work on, the Oasis product block with the terminal demo, and the waitlist form |
+| `oasis.html` | `/oasis.html` | The product page: problem, how it works, what it can do, what it cannot do, what comes next |
+| `research.html` | `/research.html` | How we work: four rules, the build loop, what is public |
+| `writing.html` | `/writing.html` | Cards for each dev.to post, with title, date and summary |
+| `contact.html` | `/contact.html` | Email and the four official accounts |
+| `waitlist.html` | `/waitlist.html` | The waitlist form on its own page |
+
+Old links keep working: the front page is still `/`, and `styles.css` and
+`main.js` keep their names. `sitemap.xml`, `robots.txt` and `assets/` are new.
+
+## Preview locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>. Serve the folder; do not open the files
+directly if you want to check the form, because a `file://` page cannot post to
+FormSubmit.
+
+## Deploy
+
+The site is the repository root, served by GitHub Pages from `main`.
+
+1. Commit and push to `main`.
+2. GitHub Pages rebuilds on its own, usually in under a minute.
+3. Check <https://horizonrootodyssey.github.io/>.
+
+`.nojekyll` stops Jekyll from processing the files, so they are served exactly
+as they are. The `server/` folder is published as plain files too; it holds no
+secrets. If you would rather not publish it, move it to another repository.
+
+No other service is needed. There is no paid plan in use.
+
+## The waitlist form
+
+The form posts to FormSubmit, which relays each address to the HRO inbox. Keep
+`name="email"` on the input and keep the hidden `_subject`, `_template`,
+`_captcha` and `_url` fields.
+
+`main.js` catches the submit and posts to the FormSubmit AJAX address, so the
+visitor stays on the page and reads the result in `.form-status`. With
+JavaScript off, the plain POST works and FormSubmit shows its own page.
+
+Two pages hold a form: `index.html` and `waitlist.html`. The handler finds every
+`.waitlist-form`, so more than one form per page is fine. Each form needs its own
+`id` on the email input and its own `for` on the label.
+
+## Change the writing page
+
+Posts are written by hand as cards in `writing.html`. When a new post is
+published, copy the newest card, change the date, the title, the address and the
+summary, and move it above the older one. `sitemap.xml` does not list posts, so
+nothing else changes.
+
+## Assets
+
+`assets/` holds the logo and the social image, all made from the HRO logo:
+
+- `favicon-32.png`, `favicon-192.png` — browser tab and Android
+- `apple-touch-icon.png` (180 px) — iOS home screen
+- `logo-64.png` — the mark in the header
+- `logo.png` (512 px) — the mark at full size
+- `og.png` (1200×630) — the image shown when a page is shared
+
+Every page points at `og.png` with `og:image` and a summary card. Keep the file
+size low; the whole site is well under 1 MB.
+
+## The API folder
+
+`server/` holds a small Node API for the waitlist and for contact messages. It
+is ready but **not deployed**, and the site does not use it. Read
+`server/README.md` for the routes, the settings, and the steps for Railway and
+Cloudflare Workers. No paid service is needed for the site as it stands.
+
+## Check before you push
+
+```bash
+python3 -m http.server 8000 &
+curl -sSI http://localhost:8000/ | head -1
+curl -sS http://localhost:8000/sitemap.xml | head -3
+```
+
+Open each page and look for: the header stays on one line at 360 px, no
+horizontal scrollbar, the form accepts an address, and every link opens.
+
+## Known gaps
+
+- The demo GIF slot on the home page is empty until a recording exists. The
+  empty slot is hidden with `:empty`.
+- The contact page gives an email address only. There is no contact form on the
+  site, because the API is not deployed.
+- `npm i -g oasis-cli` appears in the terminal demo as an illustration. The
+  package is not on npm, and `oasis.html` says so.

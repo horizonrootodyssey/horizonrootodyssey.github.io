@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oasis — a local-first coding agent for the terminal</title>
+  <meta name="description" content="Oasis is a coding agent for the terminal that asks before it changes a file. Read the problem it solves, how it works, and the limits it has today.">
+  <link rel="canonical" href="https://horizonrootodyssey.github.io/oasis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Horizon Root Odyssey">
+  <meta property="og:title" content="Oasis — a local-first coding agent for the terminal">
+  <meta property="og:description" content="A coding agent that runs on your machine, asks before every change, and can undo it. Here is what it can and cannot do.">
+  <meta property="og:url" content="https://horizonrootodyssey.github.io/oasis.html">
+  <meta property="og:image" content="https://horizonrootodyssey.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Horizon Root Odyssey logo with the company tagline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-64.png" alt="" width="28" height="28">
+      <span>Horizon Root Odyssey</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="oasis.html" aria-current="page">Oasis</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="waitlist.html">Waitlist</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Product</p>
+      <h1 id="hero-title">Oasis</h1>
+      <p class="lede">A coding agent for the terminal. It runs on your machine, uses your own model account, asks before it changes a file, and can put that file back.</p>
+      <div class="hero-actions">
+        <a class="button" href="waitlist.html">Join the waitlist</a>
+        <a class="button secondary" href="research.html">How it is built</a>
+      </div>
+      <p class="status" style="margin-top: 2rem;">In development. There is no public release and no download link yet. This page describes what exists today.</p>
+    </section>
+
+    <section class="section prose" aria-labelledby="problem-title">
+      <p class="eyebrow">The problem</p>
+      <h2 id="problem-title">Most coding agents need three things you may not have.</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">They assume a laptop is open, a paid account is ready, and your source code may be uploaded. On a phone, in a shared machine, or on a slow connection, that drops the tool out of reach. It also moves the code away from the folder the work belongs to.</p>
+      <p style="margin-top: 1rem;">Oasis starts from the other side. The program is small, it lives in the terminal, and the only network call it makes is the one to the model provider you name. Your files stay in the folder you opened.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-head prose">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Read, suggest, ask, write.</h2>
+      </div>
+      <ol class="grid two plain">
+        <li class="card">
+          <h3>1. It reads the folder</h3>
+          <p>The agent lists files, reads them and searches text inside the folder you started it in. Reads inside that folder need no approval.</p>
+        </li>
+        <li class="card">
+          <h3>2. It shows the change</h3>
+          <p>Before a write or a command, it prints a diff or the exact command line and waits. A <code>y</code> goes ahead. Anything else means no.</p>
+        </li>
+        <li class="card">
+          <h3>3. It saves a checkpoint</h3>
+          <p>Before each change, the affected files are copied to <code>~/.oasis/checkpoints/</code>. You can walk back one step at a time.</p>
+        </li>
+        <li class="card">
+          <h3>4. You keep the key</h3>
+          <p>The API key sits in a local config file or an environment variable. It is never printed and never sent anywhere except your provider.</p>
+        </li>
+      </ol>
+      <p class="small muted" style="margin-top: 1.5rem;">One install talks to ten providers, including two that run on the same machine and need no key. A session is saved as a plain text log you can list and continue.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section" aria-labelledby="can-title">
+      <div class="section-head prose">
+        <p class="eyebrow">Today</p>
+        <h2 id="can-title">What it can do</h2>
+      </div>
+      <ul class="checklist prose">
+        <li>Run in a terminal on a laptop, a desktop, or a phone with Termux.</li>
+        <li>Answer one prompt and exit, or hold a chat with commands like <code>/undo</code>, <code>/model</code> and <code>/cost</code>.</li>
+        <li>Read, search, write and edit files inside the folder you opened, and run shell commands there.</li>
+        <li>Save a checkpoint before each change and restore it with <code>/undo</code>.</li>
+        <li>Switch between ten providers and their models, with a free model as the default.</li>
+        <li>Print one JSON object for scripts, and check its own install with <code>oasis doctor</code>.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="cannot-title">
+      <div class="section-head prose">
+        <p class="eyebrow">Honest limits</p>
+        <h2 id="cannot-title">What it cannot do</h2>
+      </div>
+      <ul class="checklist limits prose">
+        <li>There is no public release. You cannot download it today, and this site will not offer a link until one exists.</li>
+        <li>The source is closed. It is not published on npm either, so <code>npm i -g oasis-cli</code> cannot work yet.</li>
+        <li>A shell command runs with your own permissions and no sandbox. The approval prompt is the only guard.</li>
+        <li>A command can change files that the checkpoint does not cover. Undo reports what it could not put back.</li>
+        <li>Files over 1 MB and binary files are not saved in a checkpoint.</li>
+        <li>Shell commands do not work on Windows yet.</li>
+        <li>On a phone you need Termux with a Linux distribution inside it. That setup takes a few steps.</li>
+        <li>Provider connections were tested against local test servers. We have not run every provider against its live service.</li>
+        <li>It needs a model. With no key and no local model server it prints one sentence and stops.</li>
+      </ul>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="next-title">
+      <h2 id="next-title">What comes next</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">The next step is a first release that people can install and try. Before that happens, the install steps, the error messages and the undo path need to hold up on real hardware, including a phone. When there is a build to share, the people on the waitlist hear about it first.</p>
+      <p style="margin-top: 1rem;"><a href="waitlist.html">Join the waitlist</a> or <a href="writing.html">read the build notes</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-owner">Horizon Root Odyssey</p>
+        <p class="footer-tagline">Explore possibilities. Build from the roots. Create meaningful technology.</p>
+      </div>
+      <nav aria-label="Pages">
+        <p class="footer-head">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="oasis.html">Oasis</a></li>
+          <li><a href="research.html">Research &amp; notes</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="waitlist.html">Waitlist</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-head">Elsewhere</p>
+        <ul>
+          <li><a href="https://x.com/HorizonRootOddy" rel="me noopener">X</a></li>
+          <li><a href="https://github.com/horizonrootodyssey" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.reddit.com/user/horizonrootodyssey" rel="me noopener">Reddit</a></li>
+          <li><a href="https://dev.to/horizon-root-odyssey" rel="me noopener">dev.to</a></li>
+          <li><a href="mailto:alviansyaha43@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">No tracking. No cookies. © 2026 Horizon Root Odyssey.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "hro-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Waitlist and contact API for the Horizon Root Odyssey site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

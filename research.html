@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research and notes — how Horizon Root Odyssey works</title>
+  <meta name="description" content="How Horizon Root Odyssey builds and checks its software: small milestones, plain text output, local-first defaults, and no claim we cannot test.">
+  <link rel="canonical" href="https://horizonrootodyssey.github.io/research.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Horizon Root Odyssey">
+  <meta property="og:title" content="Research and notes — how Horizon Root Odyssey works">
+  <meta property="og:description" content="Our working rules: small milestones, tests before claims, plain text on a phone screen, and your data staying on your machine.">
+  <meta property="og:url" content="https://horizonrootodyssey.github.io/research.html">
+  <meta property="og:image" content="https://horizonrootodyssey.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Horizon Root Odyssey logo with the company tagline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-64.png" alt="" width="28" height="28">
+      <span>Horizon Root Odyssey</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="oasis.html">Oasis</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="waitlist.html">Waitlist</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Research and notes</p>
+      <h1 id="hero-title">How we work, and what we publish.</h1>
+      <p class="lede">We build in small steps and write down what we find. This page explains the working rules behind our tools. It does not include private material.</p>
+    </section>
+
+    <section class="section" aria-labelledby="rules-title">
+      <div class="section-head prose">
+        <h2 id="rules-title">Four working rules</h2>
+      </div>
+      <ul class="grid two">
+        <li class="card">
+          <h3>One milestone at a time</h3>
+          <p>A milestone is one change a person can describe in a sentence. We finish it, test it, and only then start the next one. A tool that half works is not shipped as if it works.</p>
+        </li>
+        <li class="card">
+          <h3>A test before a claim</h3>
+          <p>If a thing is not tested, we say it is not tested. Our provider tests run against local test servers. That proves the request shape, not a live service, and we write it that way.</p>
+        </li>
+        <li class="card">
+          <h3>Plain text, small screens</h3>
+          <p>Output is plain text with no colour codes and no box drawing. It must read well in a phone terminal at 80 columns, and it must work over SSH with no mouse.</p>
+        </li>
+        <li class="card">
+          <h3>Local by default</h3>
+          <p>Files stay in the folder you opened. The key stays on your machine. No tracking, no cookies and no analytics on this site, and the same rule holds for the tools.</p>
+        </li>
+      </ul>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="process-title">
+      <p class="eyebrow">The loop</p>
+      <h2 id="process-title">Build, break, write it down.</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">Every tool we ship goes through the same loop. First we write the smallest version that can be wrong. Then we try to break it: a bad key, a slow network, a full disk, a file that changes under the program, a phone that runs out of memory. Then we fix one cause and write the test that keeps it fixed.</p>
+      <p style="margin-top: 1rem; color: var(--muted);">What comes out of that loop goes into the writing on our dev.to page: why a choice was made, what the first version got wrong, and what the limit is now. Some of what we learn stays internal, because it is not useful outside the workshop yet.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section" aria-labelledby="publish-title">
+      <div class="section-head prose">
+        <p class="eyebrow">In public</p>
+        <h2 id="publish-title">What you can check yourself</h2>
+      </div>
+      <ul class="grid two">
+        <li class="card">
+          <h3>The build notes</h3>
+          <p>Posts on the problems we hit and the decisions we make. They are published as they are written, with the date on each one.</p>
+          <p style="margin-top: 0.9rem;"><a class="card-link" href="writing.html">Read the notes</a></p>
+        </li>
+        <li class="card">
+          <h3>The product page</h3>
+          <p>A plain list of what Oasis can do and what it cannot do today, including the parts that are missing.</p>
+          <p style="margin-top: 0.9rem;"><a class="card-link" href="oasis.html">Open the Oasis page</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="open-title">
+      <h2 id="open-title">Questions about the method</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">If a rule here looks wrong to you, say so. We read replies on our posts and mail sent to the address on the contact page. A clear counter-example is more useful to us than praise.</p>
+      <p style="margin-top: 1rem;"><a href="contact.html">Contact us</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-owner">Horizon Root Odyssey</p>
+        <p class="footer-tagline">Explore possibilities. Build from the roots. Create meaningful technology.</p>
+      </div>
+      <nav aria-label="Pages">
+        <p class="footer-head">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="oasis.html">Oasis</a></li>
+          <li><a href="research.html">Research &amp; notes</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="waitlist.html">Waitlist</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-head">Elsewhere</p>
+        <ul>
+          <li><a href="https://x.com/HorizonRootOddy" rel="me noopener">X</a></li>
+          <li><a href="https://github.com/horizonrootodyssey" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.reddit.com/user/horizonrootodyssey" rel="me noopener">Reddit</a></li>
+          <li><a href="https://dev.to/horizon-root-odyssey" rel="me noopener">dev.to</a></li>
+          <li><a href="mailto:alviansyaha43@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">No tracking. No cookies. © 2026 Horizon Root Odyssey.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

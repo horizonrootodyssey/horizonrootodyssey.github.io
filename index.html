@@ -3,28 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oasis — a coding agent that runs on your machine</title>
-  <meta name="description" content="Oasis is a local-first terminal workspace for AI coding agents. Use your own API key and the model provider you choose.">
-  <meta name="theme-color" content="#0c100f">
-  <link rel="icon" href="data:,">
+  <title>Horizon Root Odyssey — local-first software</title>
+  <meta name="description" content="Horizon Root Odyssey is an independent software company. We build local-first developer tools, starting with Oasis, a coding agent that runs on your own machine.">
+  <link rel="canonical" href="https://horizonrootodyssey.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Horizon Root Odyssey">
+  <meta property="og:title" content="Horizon Root Odyssey — local-first software">
+  <meta property="og:description" content="An independent software company building local-first developer tools. Meet Oasis, a coding agent that runs on your own machine.">
+  <meta property="og:url" content="https://horizonrootodyssey.github.io/">
+  <meta property="og:image" content="https://horizonrootodyssey.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Horizon Root Odyssey logo with the line: Explore possibilities. Build from the roots. Create meaningful technology.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <p class="wordmark">Horizon Root Odyssey</p>
+    <a class="brand" href="index.html">
+      <img src="assets/logo-64.png" alt="" width="28" height="28">
+      <span>Horizon Root Odyssey</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="oasis.html">Oasis</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="waitlist.html">Waitlist</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">A coding agent that runs on your machine.</h1>
-      <p class="hero-lede">Oasis is a terminal workspace for AI coding agents. Local-first, it uses your own API key, and it talks to the model provider you choose.</p>
+      <p class="eyebrow">Horizon Root Odyssey</p>
+      <h1 id="hero-title" class="tagline">
+        <span class="line">Explore possibilities.</span>
+        <span class="line">Build from the roots.</span>
+        <span class="line">Create meaningful technology.</span>
+      </h1>
+      <p class="lede">Horizon Root Odyssey is an independent software company that builds local-first developer tools and writes about how they are made.</p>
+      <div class="hero-actions">
+        <a class="button" href="oasis.html">Meet Oasis</a>
+        <a class="button secondary" href="waitlist.html">Join the waitlist</a>
+      </div>
     </section>
 
-    <section class="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title" class="visually-hidden">Example session</h2>
+    <section class="section" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">What we work on</h2>
+        <p>Three things take most of our time.</p>
+      </div>
+      <ul class="grid three">
+        <li class="card">
+          <h3>Tools that run on your machine</h3>
+          <p>We build developer tools that work where your files are. No account in the middle, and no copy of your project on a server we own.</p>
+        </li>
+        <li class="card">
+          <h3>Writing about the work</h3>
+          <p>We publish notes on what we build, what breaks, and what we decide. The posts are open to read and open to reply.</p>
+        </li>
+        <li class="card">
+          <h3>Software you can take apart</h3>
+          <p>Small pieces, plain text files and clear limits. A tool should tell you what it did and let you undo it.</p>
+        </li>
+      </ul>
+    </section>
 
+    <hr class="rule">
+
+    <!-- The original Oasis landing page lives here, as the product block of the
+         new front page. The terminal demo is static text. -->
+    <section class="section" aria-labelledby="product-title">
+      <div class="section-head">
+        <p class="eyebrow">Our product</p>
+        <h2 id="product-title">A coding agent that runs on your machine.</h2>
+        <p>Oasis is a terminal workspace for AI coding agents. It is local-first, it uses your own API key, and it talks to the model provider you choose.</p>
+      </div>
+
+      <h3 class="visually-hidden">Example session</h3>
       <figure class="terminal-figure">
         <figcaption class="visually-hidden">Example Oasis session. The text is static.</figcaption>
         <div class="terminal">
@@ -54,35 +119,47 @@ edit_file src/total.js</span>
 <span class="t-dim">restored src/total.js from checkpoint 1</span></code></pre>
         </div>
         <!-- GIF SLOT. To show a real recording, put demo.gif in this folder
-            (next to index.html) and replace the empty div below with:
+             (next to index.html) and replace the empty div below with:
              <img src="demo.gif" alt="Oasis running in a terminal on a phone" width="1200" height="800">
-            The div is hidden while it is empty, so the page is fine without it. -->
+             The div is hidden while it is empty, so the page is fine without it. -->
         <div class="demo-gif"></div>
       </figure>
-    </section>
 
-    <section class="points" aria-label="What Oasis does">
-      <ul>
+      <ul class="grid three" style="margin-top: 2rem;">
         <li>
-          <h2>Local-first</h2>
-          <p>Oasis runs where your files are. Your project stays on your machine.</p>
+          <h3>Local-first</h3>
+          <p class="muted small">Oasis runs where your files are. Your project stays on your machine.</p>
         </li>
         <li>
-          <h2>Your key, your provider</h2>
-          <p>OpenRouter, OpenAI, Anthropic, Groq, DeepSeek, Together, Mistral, Google, or a local model.</p>
+          <h3>Your key, your provider</h3>
+          <p class="muted small">OpenRouter, OpenAI, Anthropic, Groq, DeepSeek, Together, Mistral, Google, or a local model.</p>
         </li>
         <li>
-          <h2>Undo what it touches</h2>
-          <p>A checkpoint is saved before each change. Type <code>/undo</code> to go back.</p>
+          <h3>Undo what it touches</h3>
+          <p class="muted small">A checkpoint is saved before each change. Type <code>/undo</code> to go back.</p>
         </li>
       </ul>
+
+      <p class="status" style="margin-top: 2rem;">In development. Built in the open. There is no public download yet.</p>
+      <p class="small" style="margin-top: 1rem;"><a href="oasis.html">Read what Oasis can and cannot do</a></p>
     </section>
 
-    <p class="status">In development. Built in the open.</p>
+    <hr class="rule">
 
-    <section class="waitlist" aria-labelledby="waitlist-title">
-      <h2 id="waitlist-title">Get an email when it is ready</h2>
-      <p class="waitlist-note">One email when there is something to try. Nothing else.</p>
+    <section class="section prose" aria-labelledby="vision-title">
+      <p class="eyebrow">Why these tools</p>
+      <h2 id="vision-title">Roots first, then the horizon.</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">A tool should leave you with more than a result. You should keep your files, your keys and your understanding of what changed. That is the root we build from. The horizon is the part we do not know yet, and exploring it is the reason to build.</p>
+      <p style="margin-top: 1rem;"><a href="research.html">How we work</a></p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section" aria-labelledby="waitlist-title">
+      <div class="section-head">
+        <h2 id="waitlist-title">Get an email when Oasis is ready</h2>
+        <p>One email when there is something to try. Nothing else.</p>
+      </div>
 
       <!-- FormSubmit relays each address to the HRO inbox. No account needed:
            the first submission emails an activation link to that address, and
@@ -107,9 +184,34 @@ edit_file src/total.js</span>
   </main>
 
   <footer class="site-footer">
-    <p class="footer-owner">Horizon Root Odyssey</p>
-    <p class="footer-meta"><span class="footer-repo">github.com/horizonrootodyssey</span></p>
-    <p class="footer-meta">No tracking. No cookies.</p>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-owner">Horizon Root Odyssey</p>
+        <p class="footer-tagline">Explore possibilities. Build from the roots. Create meaningful technology.</p>
+      </div>
+      <nav aria-label="Pages">
+        <p class="footer-head">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="oasis.html">Oasis</a></li>
+          <li><a href="research.html">Research &amp; notes</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="waitlist.html">Waitlist</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-head">Elsewhere</p>
+        <ul>
+          <li><a href="https://x.com/HorizonRootOddy" rel="me noopener">X</a></li>
+          <li><a href="https://github.com/horizonrootodyssey" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.reddit.com/user/horizonrootodyssey" rel="me noopener">Reddit</a></li>
+          <li><a href="https://dev.to/horizon-root-odyssey" rel="me noopener">dev.to</a></li>
+          <li><a href="mailto:alviansyaha43@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">No tracking. No cookies. © 2026 Horizon Root Odyssey.</p>
   </footer>
 
   <script src="main.js"></script>
