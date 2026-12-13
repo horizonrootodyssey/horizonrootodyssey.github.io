@@ -75,11 +75,14 @@ published, copy the newest card, change the date, the title, the address and the
 summary, and move it above the older one. `sitemap.xml` does not list posts, so
 nothing else changes.
 
-One card is held inside an HTML comment, for the post "How to pick a local model
-for agent work in 20 minutes". That address returned 404 on 2026-12-13, and the
-dev.to profile listed two published posts. Do not publish the card until the
-post is live. Then delete the comment lines, fill in the date, the read time and
-two summary sentences, and the card matches the others.
+Four cards are on the page. The newest one comes first, so add a new card at the
+top of the list. Keep the date, the read time and two summary sentences in the
+same shape as the other cards. The dev.to list of posts does not always show a
+post that lives in the HRO organisation, so check the address itself before you
+rely on the list.
+
+The `404.html` page is not in `sitemap.xml`. GitHub Pages serves it for a wrong
+address, and search engines should not index it.
 
 ## Assets
 
