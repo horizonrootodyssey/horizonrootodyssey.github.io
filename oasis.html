@@ -20,7 +20,7 @@
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,10 +64,10 @@
       <h1 id="hero-title">Oasis</h1>
       <p class="lede">A coding agent for the terminal. It runs on your machine, uses your own model account, asks before it changes a file, and can put that file back.</p>
       <div class="hero-actions">
-        <a class="button" href="waitlist.html">Join the waitlist</a>
+        <a class="button" href="install.html">Install the alpha</a>
         <a class="button secondary" href="research.html">How it is built</a>
       </div>
-      <p class="status" style="margin-top: 2rem;">In development. There is no public release and no download link yet. This page describes what exists today.</p>
+      <p class="status" style="margin-top: 2rem;">Alpha. Version 1.0.0-alpha.1 is out for testing. It is not final, and live model providers are not tested yet. This page describes what exists today.</p>
     </section>
 
     <section class="section prose" aria-labelledby="problem-title">
@@ -129,8 +129,8 @@
         <h2 id="cannot-title">What it cannot do</h2>
       </div>
       <ul class="checklist limits prose">
-        <li>There is no public release. You cannot download it today, and this site will not offer a link until one exists.</li>
-        <li>The source is closed. It is not published on npm either, so <code>npm i -g oasis-cli</code> cannot work yet.</li>
+        <li>This is an alpha, not a final release. Features can change or be removed before a stable version.</li>
+        <li>The source is closed. The npm package is not published, so <code>npm i -g oasis-cli</code> does not work. Use the <a href="install.html">installer</a>.</li>
         <li>A shell command runs with your own permissions and no sandbox. The approval prompt is the only guard.</li>
         <li>A command can change files that the checkpoint does not cover. Undo reports what it could not put back.</li>
         <li>Files over 1 MB and binary files are not saved in a checkpoint.</li>
@@ -145,8 +145,8 @@
 
     <section class="section prose" aria-labelledby="next-title">
       <h2 id="next-title">What comes next</h2>
-      <p style="margin-top: 1rem; color: var(--muted);">The next step is a first release that people can install and try. Before that happens, the install steps, the error messages and the undo path need to hold up on real hardware, including a phone. When there is a build to share, the people on the waitlist hear about it first.</p>
-      <p style="margin-top: 1rem;">For the longer story behind each decision, read the <a href="writing.html">build notes on the writing page</a>. You can also <a href="waitlist.html">join the waitlist</a>.</p>
+      <p style="margin-top: 1rem; color: var(--muted);">The alpha is the first build that people can install and try. The next step is to test the install steps, the error messages and the undo path on real hardware: Windows, macOS and Termux on a phone. When there is a stable version, the people on the waitlist hear about it first.</p>
+      <p style="margin-top: 1rem;">The <a href="changelog.html">changelog</a> lists what changed in 1.0.0-alpha.1. For the longer story behind each decision, read the <a href="writing.html">build notes on the writing page</a>. You can also <a href="waitlist.html">join the waitlist</a>.</p>
     </section>
   </main>
 
@@ -161,6 +161,8 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="oasis.html">Oasis</a></li>
+          <li><a href="install.html">Install</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
           <li><a href="research.html">Research &amp; notes</a></li>
           <li><a href="writing.html">Writing</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -181,6 +183,6 @@
     <p class="footer-legal">No tracking. No cookies. © 2026 Horizon Root Odyssey.</p>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=2"></script>
 </body>
 </html>

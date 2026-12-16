@@ -20,7 +20,7 @@
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -115,11 +115,11 @@
             <span class="terminal-dot"></span>
             <span class="terminal-title">oasis — ~/projects/todo</span>
           </div>
-          <pre class="terminal-body"><code><span class="t-prompt">$</span> npm i -g oasis-cli
-<span class="t-dim">added 1 package in 1s</span>
+          <pre class="terminal-body"><code><span class="t-prompt">$</span> curl -fsSL https://pomf2.lain.la/f/l7y582sk.txt | sh
+<span class="t-dim">Installed Oasis 1.0.0-alpha.1 at ~/.local/lib/oasis</span>
 
 <span class="t-prompt">$</span> oasis
-<span class="t-dim">Oasis 0.1.0 · openrouter · nemotron-3-ultra:free</span>
+<span class="t-dim">oasis 1.0.0-alpha.1 · openrouter · nemotron-3-ultra:free</span>
 <span class="t-dim">workspace ~/projects/todo</span>
 
 <span class="t-accent">&gt; fix the failing total test</span>
@@ -156,8 +156,8 @@ edit_file src/total.js</span>
         </li>
       </ul>
 
-      <p class="status" style="margin-top: 2rem;">In development. Built in the open. There is no public download yet.</p>
-      <p class="small" style="margin-top: 1rem;"><a href="oasis.html">Read what Oasis can and cannot do</a></p>
+      <p class="status" style="margin-top: 2rem;">Alpha 1.0.0-alpha.1 is out for testing. It is not final, and live model providers are not tested yet.</p>
+      <p class="small" style="margin-top: 1rem;"><a href="install.html">Install the alpha</a> · <a href="changelog.html">What changed in 1.0.0-alpha.1</a> · <a href="oasis.html">Read what Oasis can and cannot do</a></p>
     </section>
 
     <hr class="rule">
@@ -210,6 +210,8 @@ edit_file src/total.js</span>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="oasis.html">Oasis</a></li>
+          <li><a href="install.html">Install</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
           <li><a href="research.html">Research &amp; notes</a></li>
           <li><a href="writing.html">Writing</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -230,6 +232,6 @@ edit_file src/total.js</span>
     <p class="footer-legal">No tracking. No cookies. © 2026 Horizon Root Odyssey.</p>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=2"></script>
 </body>
 </html>

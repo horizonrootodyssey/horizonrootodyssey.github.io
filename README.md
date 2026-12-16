@@ -10,11 +10,14 @@ cookies, no analytics. It works from disk.
 |---|---|---|
 | `index.html` | `/` | Home: hero, the tagline, three things we work on, the Oasis product block with the terminal demo, and the waitlist form |
 | `oasis.html` | `/oasis.html` | The product page: problem, how it works, what it can do, what it cannot do, what comes next |
+| `install.html` | `/install.html` | Get started: the two install commands with copy buttons, prerequisites, what the installer does, and the alpha warning |
+| `changelog.html` | `/changelog.html` | What changed in Oasis 1.0.0-alpha.1, and what the alpha does not promise |
 | `research.html` | `/research.html` | How we work: four rules, the build loop, what is public |
 | `writing.html` | `/writing.html` | Cards for each dev.to post, with title, date and summary |
 | `contact.html` | `/contact.html` | Email and the four official accounts |
 | `waitlist.html` | `/waitlist.html` | The waitlist form on its own page |
 | `404.html` | `/404.html` | Shown by GitHub Pages for an address that does not exist: one sentence and a button home |
+| `notes/oasis-1-0-0-alpha-1-work-notes.html` | `/notes/oasis-1-0-0-alpha-1-work-notes.html` | Internal work notes on the alpha release. Not in the menu, not in the sitemap, `noindex` in the meta tag and `Disallow: /notes/` in `robots.txt`. Share it as a direct link only |
 
 Old links keep working: the front page is still `/`, and `styles.css` and
 `main.js` keep their names. `sitemap.xml`, `robots.txt` and `assets/` are new.
@@ -29,6 +32,10 @@ at least 44 px tall.
 Every page links to the others in the body, not only in the header: Oasis points
 to the research page and the writing page, writing and research point back to
 Oasis.
+
+Install and Changelog are in the footer list of every page, not in the top menu.
+That keeps the top row at one line on a tablet. Oasis and the home page link to
+both pages in the body.
 
 ## Preview locally
 
@@ -97,6 +104,27 @@ address, and search engines should not index it.
 Every page points at `og.png` with `og:image` and a summary card. Keep the file
 size low; the whole site is well under 1 MB.
 
+## The install page and the copy buttons
+
+`install.html` shows two commands: one for Linux, macOS and Termux, one for
+Windows PowerShell. Each sits in a `.cmd` block with a button that carries
+`data-copy="ID"`, where `ID` is the `id` of the `<code>` element that holds the
+text. `main.js` fills the button and the `.copy-status` line.
+
+The buttons start with `hidden`. Without JavaScript they never show, and the
+command is still there to select by hand.
+
+The two install scripts are hosted outside this repository
+(`pomf2.lain.la`). If the owner moves them, change the two lines in
+`install.html` and the names in this section.
+
+## Internal notes
+
+`notes/oasis-1-0-0-alpha-1-work-notes.html` is an internal article. It has
+`<meta name="robots" content="noindex, nofollow">`, it is listed nowhere, and
+`robots.txt` disallows `/notes/`. Do not add it to the menu or the sitemap.
+Relative links in that folder need `../`.
+
 ## The API folder
 
 `server/` holds a small Node API for the waitlist and for contact messages. It
@@ -121,5 +149,9 @@ horizontal scrollbar, the form accepts an address, and every link opens.
   empty slot is hidden with `:empty`.
 - The contact page gives an email address only. There is no contact form on the
   site, because the API is not deployed.
-- `npm i -g oasis-cli` appears in the terminal demo as an illustration. The
-  package is not on npm, and `oasis.html` says so.
+- The terminal demo on the home page now starts with the alpha install command
+  and shows version 1.0.0-alpha.1. The output lines are static text.
+- The changelog starts with 1.0.0-alpha.1 and names 0.12.0 as the version before
+  it. Older entries are not listed.
+- The install page depends on two files on `pomf2.lain.la`. When those files
+  move, the page must change with them.

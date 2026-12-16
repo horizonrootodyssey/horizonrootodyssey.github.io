@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work notes: shipping Oasis 1.0.0-alpha.1 — Horizon Root Odyssey</title>
+  <meta name="description" content="Internal work notes on the first Oasis alpha: what went in, how the installer behaves, and what was not tested.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://horizonrootodyssey.github.io/notes/oasis-1-0-0-alpha-1-work-notes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Horizon Root Odyssey">
+  <meta property="og:title" content="Work notes: shipping Oasis 1.0.0-alpha.1">
+  <meta property="og:description" content="What went into the first alpha, how the installer behaves, and what was not tested.">
+  <meta property="og:url" content="https://horizonrootodyssey.github.io/notes/oasis-1-0-0-alpha-1-work-notes.html">
+  <meta property="og:image" content="https://horizonrootodyssey.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Horizon Root Odyssey logo with the company tagline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=3">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo-64.png" alt="" width="28" height="28">
+      <span>Horizon Root Odyssey</span>
+    </a>
+    <details class="nav-menu">
+      <summary aria-label="Menu">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </summary>
+      <nav aria-label="Menu">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../oasis.html">Oasis</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../writing.html">Writing</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../waitlist.html">Waitlist</a></li>
+        </ul>
+      </nav>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../oasis.html">Oasis</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html">Writing</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="../waitlist.html">Waitlist</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Work notes · Internal</p>
+        <h1 id="hero-title">Shipping Oasis 1.0.0-alpha.1</h1>
+        <p class="lede">These notes cover the first Oasis alpha: what went into it, how the installer behaves, and what we did not test.</p>
+      </section>
+
+      <section class="section prose" aria-labelledby="what-title">
+        <h2 id="what-title">What this release is</h2>
+        <p style="margin-top: 1rem; color: var(--muted);">Version 1.0.0-alpha.1 follows 0.12.0. It is the first build that people can install themselves, and it is an alpha. It is not final, and it comes with no promise about a stable release or an npm package.</p>
+      </section>
+
+      <hr class="rule">
+
+      <section class="section prose" aria-labelledby="in-title">
+        <p class="eyebrow">In the release</p>
+        <h2 id="in-title">What went in</h2>
+        <ul class="checklist" style="margin-top: 1rem;">
+          <li><strong>Agent integrity.</strong> The agent backs its work with real evidence and guards the repository it works in.</li>
+          <li><strong>Modes and slash commands.</strong> New modes, and new slash commands that you type with a leading <code>/</code>.</li>
+          <li><strong>A terminal interface and Camp.</strong> A full-screen terminal interface (TUI), and Camp.</li>
+          <li><strong>Local memory.</strong></li>
+          <li><strong>Skills and an Oasis identity.</strong></li>
+          <li><strong>An installer for four platforms.</strong> Linux, macOS and Termux (proot Debian) use a shell installer. Windows uses PowerShell.</li>
+        </ul>
+      </section>
+
+      <hr class="rule">
+
+      <section class="section prose" aria-labelledby="installer-title">
+        <p class="eyebrow">The installer</p>
+        <h2 id="installer-title">How the install works</h2>
+        <p style="margin-top: 1rem; color: var(--muted);">The alpha ships as one archive, <code>oasis-cli-1.0.0-alpha.1.tgz</code>. Two small scripts install it. Both need Node.js 20 or newer and <code>tar</code>.</p>
+        <p style="margin-top: 1rem;">Each script does the same steps in order. It checks for Node.js and <code>tar</code>. It downloads the archive and checks the SHA-256 checksum before it unpacks anything. It installs into <code>$HOME/.local</code> by default. It moves old <code>oasis</code> copies on your PATH aside to <code>&lt;name&gt;.old-&lt;date&gt;</code>. At the end it runs <code>oasis --version</code> and checks that the output is <code>oasis 1.0.0-alpha.1</code>.</p>
+        <p style="margin-top: 1rem;">An old copy with the same name is the most likely reason a new install seems to do nothing. That is why the script moves old copies aside and why the last step checks what the <code>oasis</code> command on PATH really resolves to. If the check fails, the script stops and prints what to run next.</p>
+        <p style="margin-top: 1rem;">There is a <code>--dry-run</code> flag (<code>-DryRun</code> on Windows) that prints the plan and changes nothing. On Linux, macOS and Termux, the script also adds the <code>bin</code> folder to PATH in <code>~/.profile</code> and <code>~/.bashrc</code> when it is not there yet. For the shell that is already open, it prints the <code>export PATH=</code> line to run.</p>
+      </section>
+
+      <hr class="rule">
+
+      <section class="section prose" aria-labelledby="untested-title">
+        <p class="eyebrow">Open items</p>
+        <h2 id="untested-title">What we did not test</h2>
+        <ul class="checklist limits" style="margin-top: 1rem;">
+          <li>Provider connections were tested against local test servers. The owner has not run every provider against its live service yet.</li>
+          <li>The owner has not run the installer on real Windows, macOS or Termux machines yet.</li>
+          <li>The npm package is not published. The install path is the installer, not npm.</li>
+          <li>Shell commands do not work on Windows yet.</li>
+        </ul>
+        <p style="margin-top: 1.5rem; color: var(--muted);">These items are listed on the <a href="../changelog.html">changelog page</a> too, so nobody has to find this note to read them.</p>
+      </section>
+
+      <hr class="rule">
+
+      <section class="section prose" aria-labelledby="next-title">
+        <h2 id="next-title">Where to go from here</h2>
+        <p style="margin-top: 1rem;">The <a href="../install.html">install page</a> has both commands and the prerequisites. The <a href="../oasis.html">Oasis page</a> lists what the agent can do and where it stops today.</p>
+        <p class="small muted" style="margin-top: 1.5rem;">This page is not in the menu and not in the sitemap. Search engines are asked not to index it.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-owner">Horizon Root Odyssey</p>
+        <p class="footer-tagline">Explore possibilities. Build from the roots. Create meaningful technology.</p>
+      </div>
+      <nav aria-label="Pages">
+        <p class="footer-head">Pages</p>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../oasis.html">Oasis</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+          <li><a href="../research.html">Research &amp; notes</a></li>
+          <li><a href="../writing.html">Writing</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../waitlist.html">Waitlist</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-head">Elsewhere</p>
+        <ul>
+          <li><a href="https://x.com/HorizonRootOddy" rel="me noopener">X</a></li>
+          <li><a href="https://github.com/horizonrootodyssey" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.reddit.com/user/horizonrootodyssey" rel="me noopener">Reddit</a></li>
+          <li><a href="https://dev.to/horizon-root-odyssey" rel="me noopener">dev.to</a></li>
+          <li><a href="mailto:alviansyaha43@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">No tracking. No cookies. © 2026 Horizon Root Odyssey.</p>
+  </footer>
+
+  <script src="../main.js?v=2"></script>
+</body>
+</html>

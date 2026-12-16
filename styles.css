@@ -608,6 +608,57 @@ p:last-child {
   border-radius: 0.75rem;
 }
 
+/* Install commands and the copy button */
+
+.cmd {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel-deep);
+}
+
+.cmd pre {
+  margin: 0;
+  padding: 1rem 1rem 0.9rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.cmd pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.cmd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.copy-button {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+.copy-status {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 /* Inline code and small print */
 
 code {

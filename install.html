@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Oasis 1.0.0-alpha.1 — Horizon Root Odyssey</title>
+  <meta name="description" content="Install the Oasis alpha with one command on Linux, macOS or Termux, or with one PowerShell command on Windows. Needs Node.js 20 or newer and tar.">
+  <link rel="canonical" href="https://horizonrootodyssey.github.io/install.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Horizon Root Odyssey">
+  <meta property="og:title" content="Install Oasis 1.0.0-alpha.1">
+  <meta property="og:description" content="One command for Linux, macOS and Termux, one for Windows. Alpha release, not final.">
+  <meta property="og:url" content="https://horizonrootodyssey.github.io/install.html">
+  <meta property="og:image" content="https://horizonrootodyssey.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Horizon Root Odyssey logo with the company tagline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-64.png" alt="" width="28" height="28">
+      <span>Horizon Root Odyssey</span>
+    </a>
+    <details class="nav-menu">
+      <summary aria-label="Menu">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </summary>
+      <nav aria-label="Menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="oasis.html">Oasis</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="waitlist.html">Waitlist</a></li>
+        </ul>
+      </nav>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="oasis.html">Oasis</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cta" href="waitlist.html">Waitlist</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Get started</p>
+      <h1 id="hero-title">Install Oasis 1.0.0-alpha.1</h1>
+      <p class="lede">One command for Linux, macOS and Termux. One command for Windows. Both need Node.js 20 or newer and <code>tar</code>.</p>
+      <div class="hero-actions">
+        <a class="button" href="#unix">Linux, macOS, Termux</a>
+        <a class="button secondary" href="#windows">Windows</a>
+      </div>
+      <p class="status" style="margin-top: 2rem;">Alpha release. It is not final. The owner has not tested live model providers yet, and has not run the installer on real Windows, macOS or Termux machines. Try it on a project you can restore from a copy.</p>
+    </section>
+
+    <section class="section prose" aria-labelledby="unix-title" id="unix">
+      <p class="eyebrow">Linux, macOS, Termux</p>
+      <h2 id="unix-title">Run one command in a terminal</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">Paste this line and press Enter. On a phone, run it in Termux inside proot Debian.</p>
+      <div class="cmd">
+        <pre tabindex="0"><code id="cmd-unix">curl -fsSL https://pomf2.lain.la/f/l7y582sk.txt | sh</code></pre>
+        <div class="cmd-foot">
+          <button type="button" class="copy-button" data-copy="cmd-unix" hidden>Copy command</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="win-title" id="windows">
+      <p class="eyebrow">Windows</p>
+      <h2 id="win-title">Run one command in PowerShell</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">Open PowerShell 5.1 or 7. Paste this line and press Enter.</p>
+      <div class="cmd">
+        <pre tabindex="0"><code id="cmd-win">irm https://pomf2.lain.la/f/rppun1sg.txt | iex</code></pre>
+        <div class="cmd-foot">
+          <button type="button" class="copy-button" data-copy="cmd-win" hidden>Copy command</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="need-title">
+      <p class="eyebrow">Before you start</p>
+      <h2 id="need-title">What you need</h2>
+      <ul class="checklist" style="margin-top: 1rem;">
+        <li>Node.js 20 or newer, on your PATH. <code>node --version</code> prints the number.</li>
+        <li><code>tar</code>, to unpack the archive. Windows 10 version 1803 and later include it.</li>
+        <li>A network connection, so the installer can download the Oasis archive.</li>
+      </ul>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="does-title">
+      <p class="eyebrow">What happens next</p>
+      <h2 id="does-title">What the installer does</h2>
+      <ul class="checklist" style="margin-top: 1rem;">
+        <li>Checks for Node.js 20 or newer and for <code>tar</code>. It stops with one sentence if either is missing.</li>
+        <li>Downloads <code>oasis-cli-1.0.0-alpha.1.tgz</code> and checks its SHA-256 checksum before it unpacks the archive.</li>
+        <li>Installs into <code>$HOME/.local</code> (<code>%USERPROFILE%\.local</code> on Windows) and puts the <code>oasis</code> launcher in its <code>bin</code> folder. Set <code>OASIS_PREFIX</code> or pass <code>--prefix DIR</code> (<code>-Prefix DIR</code> on Windows) to use another folder.</li>
+        <li>Moves old <code>oasis</code> copies on your PATH aside to <code>&lt;name&gt;.old-&lt;date&gt;</code>. Add <code>--keep-old</code> (<code>-KeepOld</code> on Windows) to leave them where they are.</li>
+        <li>Runs <code>oasis --version</code> at the end and checks that it prints <code>oasis 1.0.0-alpha.1</code>.</li>
+        <li>On Linux, macOS and Termux, it adds the <code>bin</code> folder to PATH in <code>~/.profile</code> and <code>~/.bashrc</code> when it is not there yet. It prints the <code>export PATH=</code> line to run in the shell that is open now.</li>
+        <li><code>--dry-run</code> (<code>-DryRun</code>) shows the plan and makes no change. <code>--help</code> (<code>-Help</code>) lists the options.</li>
+      </ul>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="after-title">
+      <p class="eyebrow">After the install</p>
+      <h2 id="after-title">Check the install and start</h2>
+      <div class="cmd" style="margin-top: 1rem;">
+        <pre tabindex="0"><code id="cmd-start">oasis --version
+oasis doctor
+oasis</code></pre>
+        <div class="cmd-foot">
+          <button type="button" class="copy-button" data-copy="cmd-start" hidden>Copy commands</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top: 1rem;"><code>oasis doctor</code> checks the install and prints what to fix if something fails. <code>oasis</code> on its own starts a chat in the folder where you run it.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="more-title">
+      <h2 id="more-title">Not on npm yet</h2>
+      <p style="margin-top: 1rem;" class="status">There is no npm package for Oasis. <code>npm i -g oasis</code> and <code>npm i -g oasis-cli</code> do not work. Use the installer on this page.</p>
+      <p style="margin-top: 1rem; color: var(--muted);">The <a href="changelog.html">changelog</a> lists what changed in 1.0.0-alpha.1. The <a href="oasis.html">Oasis page</a> says what the agent can do and where it stops today.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-owner">Horizon Root Odyssey</p>
+        <p class="footer-tagline">Explore possibilities. Build from the roots. Create meaningful technology.</p>
+      </div>
+      <nav aria-label="Pages">
+        <p class="footer-head">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="oasis.html">Oasis</a></li>
+          <li><a href="install.html" aria-current="page">Install</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="research.html">Research &amp; notes</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="waitlist.html">Waitlist</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-head">Elsewhere</p>
+        <ul>
+          <li><a href="https://x.com/HorizonRootOddy" rel="me noopener">X</a></li>
+          <li><a href="https://github.com/horizonrootodyssey" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.reddit.com/user/horizonrootodyssey" rel="me noopener">Reddit</a></li>
+          <li><a href="https://dev.to/horizon-root-odyssey" rel="me noopener">dev.to</a></li>
+          <li><a href="mailto:alviansyaha43@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">No tracking. No cookies. © 2026 Horizon Root Odyssey.</p>
+  </footer>
+
+  <script src="main.js?v=2"></script>
+</body>
+</html>
