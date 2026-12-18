@@ -522,6 +522,27 @@ p:last-child {
   margin: 0;
 }
 
+/* Real screenshot of the alpha */
+
+.shot {
+  margin: 0 0 1.5rem;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  max-width: 1048px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.shot figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 .terminal {
   overflow: hidden;
   border: 1px solid var(--line);
