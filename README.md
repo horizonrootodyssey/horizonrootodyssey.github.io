@@ -115,7 +115,7 @@ The buttons start with `hidden`. Without JavaScript they never show, and the
 command is still there to select by hand.
 
 The two install scripts are hosted outside this repository
-(`pomf2.lain.la`). If the owner moves them, change the two lines in
+(`u.pone.rs`). If the owner moves them, change the two lines in
 `install.html` and the names in this section.
 
 ## Internal notes
@@ -153,5 +153,6 @@ horizontal scrollbar, the form accepts an address, and every link opens.
   and shows version 1.0.0-alpha.1. The output lines are static text.
 - The changelog starts with 1.0.0-alpha.1 and names 0.12.0 as the version before
   it. Older entries are not listed.
-- The install page depends on two files on `pomf2.lain.la`. When those files
-  move, the page must change with them.
+- The install page depends on files on `u.pone.rs`: the two install scripts,
+  the tarball and `release.json`. When those files move, the page must change
+  with them.

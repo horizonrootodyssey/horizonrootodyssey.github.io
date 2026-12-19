@@ -80,6 +80,11 @@
           <li><strong>Local memory.</strong></li>
           <li><strong>Skills and an Oasis identity.</strong></li>
           <li><strong>An installer for four platforms.</strong> Linux, macOS and Termux (proot Debian) use a shell installer. Windows uses PowerShell.</li>
+          <li><strong>Parallel subagents.</strong> More than one subagent can work at the same time. <code>/parallel &lt;n&gt;</code> sets how many may run at once, from 1 to 8.</li>
+          <li><strong>Safe shell approval without a terminal.</strong> With no terminal to ask, Oasis refuses a shell command at once and names the flag that allows it. It does not wait for an answer that cannot come.</li>
+          <li><strong>An automatic reviewer.</strong> A reviewer agent reads a finished task and reports problems. It is read-only and cannot merge.</li>
+          <li><strong>Checkpoints and undo.</strong> Files are saved before each change, and <code>/undo</code> steps back one checkpoint at a time.</li>
+          <li><strong><code>/provider add</code>.</strong> Add a provider or a custom gateway from inside the chat, with no need to leave it.</li>
         </ul>
         <h3 style="margin-top: 1.5rem;">How the installer works</h3>
         <p style="margin-top: 0.75rem;">Both installers check for Node.js 20 or newer and <code>tar</code>. They download one archive, check its SHA-256 checksum, install into <code>$HOME/.local</code>, move old <code>oasis</code> copies on your PATH aside, and run <code>oasis --version</code> to confirm the version.</p>

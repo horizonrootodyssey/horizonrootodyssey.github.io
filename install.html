@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install Oasis 1.0.0-alpha.1 — Horizon Root Odyssey</title>
-  <meta name="description" content="Install the Oasis alpha with one command on Linux, macOS or Termux, or with one PowerShell command on Windows. Needs Node.js 20 or newer and tar.">
+  <meta name="description" content="Install the Oasis alpha with one command on Linux, macOS or Termux, or with one PowerShell command on Windows. Check release.json for the current version. Needs Node.js 20 or newer and tar.">
   <link rel="canonical" href="https://horizonrootodyssey.github.io/install.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Horizon Root Odyssey">
@@ -77,7 +77,7 @@
       <h2 id="unix-title">Run one command in a terminal</h2>
       <p style="margin-top: 1rem; color: var(--muted);">Paste this line and press Enter. On a phone, run it in Termux inside proot Debian.</p>
       <div class="cmd">
-        <pre tabindex="0"><code id="cmd-unix">curl -fsSL https://pomf2.lain.la/f/l7y582sk.txt | sh</code></pre>
+        <pre tabindex="0"><code id="cmd-unix">curl -fsSL https://u.pone.rs/xkzoyjlf.sh | sh</code></pre>
         <div class="cmd-foot">
           <button type="button" class="copy-button" data-copy="cmd-unix" hidden>Copy command</button>
           <span class="copy-status" role="status" aria-live="polite"></span>
@@ -92,12 +92,27 @@
       <h2 id="win-title">Run one command in PowerShell</h2>
       <p style="margin-top: 1rem; color: var(--muted);">Open PowerShell 5.1 or 7. Paste this line and press Enter.</p>
       <div class="cmd">
-        <pre tabindex="0"><code id="cmd-win">irm https://pomf2.lain.la/f/rppun1sg.txt | iex</code></pre>
+        <pre tabindex="0"><code id="cmd-win">irm https://u.pone.rs/zpadlyym.ps1 | iex</code></pre>
         <div class="cmd-foot">
           <button type="button" class="copy-button" data-copy="cmd-win" hidden>Copy command</button>
           <span class="copy-status" role="status" aria-live="polite"></span>
         </div>
       </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="files-title" id="files">
+      <p class="eyebrow">Release files</p>
+      <h2 id="files-title">Check the version and the checksums</h2>
+      <p style="margin-top: 1rem; color: var(--muted);">The installer carries the version, the download address and the SHA-256 checksum it expects. To check the current version yourself, read <a href="https://u.pone.rs/gjshdknv.json">release.json</a>. It lists the version, the tarball name, its size and its checksums.</p>
+      <ul class="checklist" style="margin-top: 1rem;">
+        <li><a href="https://u.pone.rs/gjshdknv.json">release.json</a> (300 bytes, SHA-256 <code style="overflow-wrap: anywhere;">5ce373c440d02411e46fbc0c6cf7b889d92e41533aefd7a4ad2b17f93d17c3cf</code>).</li>
+        <li><a href="https://u.pone.rs/mluyuhtk.tgz">oasis-cli-1.0.0-alpha.1.tgz</a> (417847 bytes, SHA-256 <code style="overflow-wrap: anywhere;">ec3c99193479484ea46c12705f92a3bd304fcc116913609536d65c93c86dd38b</code>, MD5 <code style="overflow-wrap: anywhere;">34e01ec801b744f0d63f4f398f68699e</code>).</li>
+        <li><a href="https://u.pone.rs/xkzoyjlf.sh">install.sh</a> for Linux, macOS and Termux (13418 bytes, SHA-256 <code style="overflow-wrap: anywhere;">6d2b2b88a0ec540b188ba1250a2d7b756e7598fe22571d3eb4e25362861d1abb</code>).</li>
+        <li><a href="https://u.pone.rs/zpadlyym.ps1">install.ps1</a> for Windows (13348 bytes, SHA-256 <code style="overflow-wrap: anywhere;">a1f9d21adc17dbc59e6d87d3d6817b47290716cd2f0d458a7195e00ac767627d</code>).</li>
+      </ul>
+      <p class="small muted" style="margin-top: 1rem;">These four links are the only official download links for this alpha. The installer checks the tarball checksum before it unpacks anything.</p>
     </section>
 
     <hr class="rule">
@@ -143,6 +158,20 @@ oasis</code></pre>
         </div>
       </div>
       <p class="small muted" style="margin-top: 1rem;"><code>oasis doctor</code> checks the install and prints what to fix if something fails. <code>oasis</code> on its own starts a chat in the folder where you run it.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section prose" aria-labelledby="new-title">
+      <p class="eyebrow">In this release</p>
+      <h2 id="new-title">What is new in 1.0.0-alpha.1</h2>
+      <ul class="checklist" style="margin-top: 1rem;">
+        <li><strong>Parallel subagents.</strong> More than one subagent can work at the same time. <code>/parallel &lt;n&gt;</code> sets how many may run at once, from 1 to 8. The default is 3.</li>
+        <li><strong>Safe shell approval without a terminal.</strong> When stdin or stderr is not a terminal, Oasis does not read stdin and does not wait. It refuses the shell command at once and names the flag that allows it.</li>
+        <li><strong>An automatic reviewer.</strong> A reviewer agent reads a finished task and reports the problems it found. It is read-only and cannot merge. Only a person approves a risky change.</li>
+        <li><strong>Checkpoints and undo.</strong> Before each write or shell command, the affected files are saved to <code>~/.oasis/checkpoints/</code>. <code>/undo</code> steps back one checkpoint at a time.</li>
+        <li><strong><code>/provider add</code>.</strong> Add a built-in provider or a custom gateway from inside the chat. Oasis saves it, asks for its model list, makes it active and uses it at once.</li>
+      </ul>
     </section>
 
     <hr class="rule">
